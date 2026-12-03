@@ -1,6 +1,6 @@
 # Maintainer: bnsplits <bnsp.x0@gmail.com>
 pkgname=anidive
-pkgver=r65.54d39ec
+pkgver=r67.1fc4fea
 pkgrel=1
 pkgdesc="A simple TUI anime downloader for Linux"
 arch=('x86_64')
