@@ -1,0 +1,30 @@
+# Maintainer: BnSplits <bnsp.x0@gmail.com>
+pkgname=bnblur
+pkgver=r1.dcd9596
+pkgrel=1
+pkgdesc="Hyprland's dual-Kawase blur as a headless CLI"
+arch=('x86_64')
+url="https://github.com/BnSplits/${pkgname}"
+license=('GPL')
+depends=('vulkan-icd-loader' 'vulkan-driver')
+makedepends=('git' 'rustup')
+provides=("${pkgname}")
+conflicts=("${pkgname}")
+options=('!emptydirs' '!debug')
+source=("git+https://github.com/BnSplits/${pkgname}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/${pkgname}"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd "$srcdir/${pkgname}"
+  cargo build --release
+}
+
+package() {
+  cd "$srcdir/${pkgname}"
+  install -Dm755 "target/release/${pkgname}" "$pkgdir/usr/bin/${pkgname}"
+}
